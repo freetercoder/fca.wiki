@@ -1,3 +1,6 @@
+## 분류
+[API 목록](https://github.com/freetercoder/fca/wiki/API-%EB%AA%A9%EB%A1%9D) > [FApiCall](https://github.com/freetercoder/fca/wiki/FApiCall)
+
 ## callAPI
 ### 설명
 외부 API를 호출합니다.  http, https 둘 다 지원합니다.
