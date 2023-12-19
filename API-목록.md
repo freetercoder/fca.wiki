@@ -1,0 +1,1 @@
+- [FArray](https://github.com/freetercoder/fca/wiki/API-FArray) : PHP의 배열을 래핑한 클래스
