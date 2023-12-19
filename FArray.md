@@ -8,7 +8,7 @@ PHP의 배열을 래핑한 클래스입니다.
 
 ### 함수 원형
 ```
-val()
+function val() : array
 ```
 
 ### 반환값
@@ -21,11 +21,11 @@ JSON 요청을 파싱할 때 유용하게 사용됩니다.
 
 ### 함수 원형
 ```
-function find($key, $default=null)
+function find($key, $default=null) : Mixed
 ```
 
 ### 반환값
-슬라이싱한 값을 내부에 보관하고 FArray 객체를 반환합니다.
+찾아낸 값을 반환합니다.
 
 ### 매개변수
 #### `$key`
