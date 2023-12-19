@@ -1,3 +1,6 @@
+# 분류
+[API 목록](https://github.com/freetercoder/fca/wiki/API-%EB%AA%A9%EB%A1%9D)
+
 # 개요
 외부 API를 호출합니다.
 
@@ -8,7 +11,7 @@
 
 ### 함수 원형
 ```PHP
-static function callAPI($method, $url, $data=[], $is_json_request = true, $http_headers=[])
+public static function callAPI($method, $url, $data=[], $is_json_request = true, $http_headers=[])
 ```
 
 ### 매개변수
