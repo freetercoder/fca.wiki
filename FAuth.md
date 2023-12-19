@@ -105,3 +105,62 @@ var_dump($a);
 ```
 null
 ```
+
+## bearer_or_401
+### 설명
+HTTP 헤더 Authorization bearer {VALUE} 가 있다면 {VALUE} 에 해당하는 값을 가지고 옵니다. 해당하는 값이 없다면 401 Unauthorized 오류를 클라이언트에 내보냅니다.  
+인증이 필수인 요청을 처리할 때 사용합니다.
+
+### 함수 원형
+```PHP
+public static function bearer_or_401() : string | FResponse::_401_not_authorized()
+```
+
+### 반환값
+성공하면 `bearer` 값을 가지고 옵니다.  
+실패하면 클라이언트에 401 오류를 내보내고 더이상 요청은 처리되지 않습니다.
+
+### 예제 - 성공
+**REST 요청**
+```
+GET /article
+Authorization: bearer 657fdc1c1ae3a3.19476978
+```
+
+**PHP 코드**
+```PHP
+echo "before" . PHP_EOL;
+$a = FAuth::bearer_or_401();
+echo "after" . PHP_EOL;
+var_dump($a);
+echo "after";
+```
+
+**결과**
+```
+before
+after
+string(23) "657fdc1c1ae3a3.19476978"
+after
+```
+
+### 예제 - 실패
+**REST 요청**
+```
+GET /article
+```
+
+**PHP 코드**
+```PHP
+echo "before" . PHP_EOL;
+$a = FAuth::bearer_or_401();
+echo "after" . PHP_EOL;
+var_dump($a);
+echo "after";
+```
+
+**결과**
+```
+before
+```
+
