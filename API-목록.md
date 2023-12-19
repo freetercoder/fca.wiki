@@ -1,1 +1,2 @@
+- [FApiCall](https://github.com/freetercoder/fca/wiki/API-FApiCall) : 외부 API 호출 클래스
 - [FArray](https://github.com/freetercoder/fca/wiki/API-FArray) : PHP의 배열을 래핑한 클래스
