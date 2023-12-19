@@ -78,3 +78,27 @@ $a = farray($arr)->slice(0,1)->val(); // [1]
 $b = farray($arr)->slice(2)->val(); // [3,4,5]
 $c = farray($arr)->slice(1)->slice(2)->val(); // [4,5]
 ```
+
+## join
+### 설명
+순차 배열을 합쳐서 문자열로 만듭니다.
+
+### 함수 원형
+```PHP
+public function join($glue="") : string 
+```
+
+### 반환값
+합쳐진 문자열을 반환합니다.
+
+
+### 매개변수
+#### `$glue`
+각 배열을 연결할 문자열입니다.
+
+
+### 예제
+```
+$arr = [1,2,3,4,5];
+farray($arr)->join(" - "); // string(17) "1 - 2 - 3 - 4 - 5"
+```
