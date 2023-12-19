@@ -51,3 +51,57 @@ array(15) {
   string(35) "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
 }
 ```
+
+## bearer
+### 설명
+HTTP 헤더 `Authorization bearer {VALUE}` 가 있다면 `{VALUE}` 에 해당하는 값을 가지고 옵니다.
+
+
+### 함수 원형
+```PHP
+public static function bearer($default=null) : str | $default
+```
+
+### 반환값
+HTTP 요청 헤더에 Authorization bearer가 있다면 해당하는 값을 반환합니다.
+그렇지 않다면 `$default`를 반환합니다.
+
+### 매개변수
+#### `$default`
+bearer를 찾지 못해을 경우 반환할 값입니다.
+
+
+### 예제 - bearer 있음.
+**REST 요청**
+```
+GET /article
+Authorization: bearer 657fdc1c1ae3a3.19476978
+```
+
+**PHP 코드**
+```PHP
+$a = FAuth::bearer();
+var_dump($a);
+```
+
+**결과**
+```
+string(23) "657fdc1c1ae3a3.19476978"
+```
+
+### 예제 2 - bearer 없음
+**REST 요청**
+```
+GET /article
+```
+
+**PHP 코드**
+```PHP
+$a = FAuth::bearer();
+var_dump($a);
+```
+
+**결과**
+```
+null
+```
