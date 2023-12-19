@@ -7,7 +7,7 @@ PHP의 배열을 래핑한 클래스입니다.
 `FArray` 객체를 PHP의 배열로 반환합니다.
 
 ### 함수 원형
-```
+```PHP
 public function val() : array
 ```
 
