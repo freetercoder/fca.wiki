@@ -8,7 +8,7 @@ PHP의 배열을 래핑한 클래스입니다.
 
 ### 함수 원형
 ```
-function val() : array
+public function val() : array
 ```
 
 ### 반환값
@@ -21,7 +21,7 @@ JSON 요청을 파싱할 때 유용하게 사용됩니다.
 
 ### 함수 원형
 ```
-function find($key, $default=null) : Mixed
+public function find($key, $default=null) : Mixed
 ```
 
 ### 반환값
@@ -56,7 +56,7 @@ echo farray($sample)->find("nothing", "NULL"); // NULL
 
 ### 함수 원형
 ```PHP
-function slice($start=0, $end=null) : FArray
+public function slice($start=0, $end=null) : FArray
 ```
 
 ### 반환값
@@ -78,7 +78,3 @@ $a = farray($arr)->slice(0,1)->val(); // [1]
 $b = farray($arr)->slice(2)->val(); // [3,4,5]
 $c = farray($arr)->slice(1)->slice(2)->val(); // [4,5]
 ```
-
-설명
-
-
