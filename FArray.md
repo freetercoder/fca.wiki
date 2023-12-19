@@ -14,8 +14,6 @@ val()
 ### 반환값
 PHP의 배열을 반환합니다.
 
----
-
 ## find
 ### 설명
 연관배열의 키로 값을 찾습니다. 중첩되어 있는 배열도 찾을 수 있습니다.  
@@ -52,7 +50,6 @@ echo farray($sample)->find("second.third.fourth"); // fourth depth value
 echo farray($sample)->find("nothing", "NULL"); // NULL
 ```
 
----
 ## slice
 ### 설명
 배열을 슬라이싱합니다.
