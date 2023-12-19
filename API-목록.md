@@ -4,3 +4,6 @@
 - [FDB](https://github.com/freetercoder/fca/wiki/FDB) : 데이터베이스 관련 정적 함수 모음 클래스
 - [FField](https://github.com/freetercoder/fca/wiki/FField) : 데이터 속성을 정의하는 클래스. 유효성 검사에 사용됩니다.
 - [FImport](https://github.com/freetercoder/fca/wiki/FImport) : 다른 경로에 있는 파일을 불러오는 정적 함수 모음 클래스.
+- [FRequest](https://github.com/freetercoder/fca/wiki/FRequest) : 요청(Request) 처리 함수가 모여 있는 정적 클래스
+- [FResponse](https://github.com/freetercoder/fca/wiki/FResponse) : 응답 관련 정적 함수가 모여 있는 클래스
+- [FStr](https://github.com/freetercoder/fca/wiki/FStr) : PHP의 문자열을 래핑한 클래스.
