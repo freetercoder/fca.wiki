@@ -1,3 +1,6 @@
+# 분류
+[API 목록](https://github.com/freetercoder/fca/wiki/API-%EB%AA%A9%EB%A1%9D)
+
 # 개요
 PHP의 배열을 래핑한 클래스입니다.
 
