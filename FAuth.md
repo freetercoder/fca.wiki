@@ -164,3 +164,89 @@ echo "after";
 before
 ```
 
+## bearer_member_or_401
+### 설명
+bearer 에 일치하는 회원 정보가 있다면 해당 회원을 반환합니다.  
+만약 없다면 http response 401 오류를 클라이언트에 반환하고 실행을 끝냅니다.
+
+### 사전 준비
+이 함수가 실행되려면 데이터베이스에 `member` 테이블이 필요합니다.  
+아직 `member` 테이블이 없다면 [시작하기 - 3.1. 데이터베이스 테이블을 만들어요.](https://github.com/freetercoder/fca/wiki/%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0#31-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%ED%85%8C%EC%9D%B4%EB%B8%94%EC%9D%84-%EB%A7%8C%EB%93%A4%EC%96%B4%EC%9A%94)를 참고해서 `member` 테이블을 생성합니다.  
+만약 직접 테이블을 생성하고 싶다면 다음의 쿼리를 실행하세요.  
+```SQL
+CREATE TABLE `member` 
+( 
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,    
+    `member_token` VARCHAR(255) NULL  ,
+    `visible_status` CHAR(10) NULL DEFAULT 'public' ,
+    `insert_dt` datetime NOT NULL  DEFAULT CURRENT_TIMESTAMP,
+    `update_dt` datetime NULL  on update CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (`id`)
+) ENGINE = InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_general_ci;    
+```
+
+임시 회원 토큰도 생성하려면 다음의 쿼리도 실행합니다.
+```SQL
+insert into member (member_token) values ('658142cda98558.51469325');
+```
+
+### 함수 원형
+```PHP
+public static function bearer_member_or_401() : array
+```
+
+### 반환값
+bearer에 해당하는 회원 레코드 연관 배열을 반환합니다.
+
+### 예제 - 성공
+**REST 요청**
+```
+GET /article
+Authorization: bearer 657fdc1c1ae3a3.19476978
+```
+
+**PHP 코드**
+```PHP
+echo "before" . PHP_EOL;
+$member = FAuth::bearer_member_or_401();    
+var_dump($member);
+echo "after" . PHP_EOL;
+```
+
+**결과**
+```
+before
+array(5) {
+  ["id"]=>
+  string(1) "1"
+  ["member_token"]=>
+  string(23) "657fdc1c1ae3a3.19476978"
+  ["visible_status"]=>
+  string(6) "public"
+  ["insert_dt"]=>
+  string(19) "2023-12-18 14:43:56"
+  ["update_dt"]=>
+  NULL
+}
+after
+```
+
+### 예제 - 실패
+**REST 요청**
+```
+GET /article
+```
+
+**PHP 코드**
+```PHP
+echo "before" . PHP_EOL;
+$member = FAuth::bearer_member_or_401();    
+var_dump($member);
+echo "after" . PHP_EOL;
+```
+
+**결과**
+```
+before
+```
