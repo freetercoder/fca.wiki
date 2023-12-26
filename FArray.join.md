@@ -24,23 +24,3 @@ public function join($glue="") : string
 $arr = [1,2,3,4,5];
 farray($arr)->join(" - "); // string(17) "1 - 2 - 3 - 4 - 5"
 ```
-
-## add
-### 설명
-순차 배열에 값을 추가합니다.
-
-### 함수 원형
-```PHP
- public function add($value) : FArray
-```
-
-
-### 매개변수
-#### `$value`
-추가할 값입니다.
-
-
-### 예제
-```PHP
-$a = farray($arr)->add(6)->val(); // [1,2,3,4,5,6]
-```
