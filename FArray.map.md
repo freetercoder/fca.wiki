@@ -17,6 +17,7 @@ public function map($func) : FArray
 
 ### 예제
 ```PHP
+$arr = [1,2,3,4,5];
 $a = farray($arr)
         ->map(
             function($x){
