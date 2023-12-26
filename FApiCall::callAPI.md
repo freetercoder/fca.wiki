@@ -31,6 +31,10 @@ http 메소드입니다. GET, POST, PUT, DELETE 등을 지원합니다.
 
 ### 예제
 ```
-FApiCall::callAPI("PUT", "http://localhost:8000/article/4", ["title" => "api title", "content" => "api content"], true, ["Authorization" => "bearer 657fdc1c1ae3a3.19476978"]);
+FApiCall::callAPI("PUT", "http://localhost:8000/article/4", 
+    ["title" => "api title", "content" => "api content"], 
+    true, 
+    ["Authorization" => "bearer 657fdc1c1ae3a3.19476978"]
+);
 ```
 이 예제는 http://localhost:8000/article/4 주소에 PUT 메소드로 `title`, `content` 정보를 `Authorization` 헤더와 함께 전송합니다.
